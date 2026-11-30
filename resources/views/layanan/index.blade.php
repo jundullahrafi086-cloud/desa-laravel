@@ -372,7 +372,7 @@
                     <span>Diperbarui {{ $layanan->updated_at?->format('d F Y') ?? 'Tanggal tidak tersedia' }}</span>
                   </div>
                   <a href="/kontak" class="service-link">
-                    <span>Hubungi Desa</span>
+                    <span>Layanan Pengaduan</span>
                     <i class="ti ti-arrow-right"></i>
                   </a>
                 </div>

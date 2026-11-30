@@ -258,7 +258,7 @@
                         <span>
                             <i class="ti ti-mail-forward"></i>
                         </span>
-                        <span class="hide-menu">Kontak</span>
+                        <span class="hide-menu">Pengaduan & Kontak</span>
                     </a>
                 </li>
 

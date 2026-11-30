@@ -3,16 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kontak;
+use App\Models\Pengaduan;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class AdminKontakController extends Controller
 {
     public function index()
     {
+        Pengaduan::ensureTableExists();
+
         return view('admin.kontak.index', [
-            'kontak'    => Kontak::first()
+            'kontak'     => Kontak::first(),
+            'pengaduans' => Pengaduan::orderBy('created_at', 'DESC')->get(),
         ]);
     }
 
@@ -41,5 +46,18 @@ class AdminKontakController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Berhasil memperbarui data kontak desa');
+    }
+
+    public function destroyPengaduan($id)
+    {
+        $pengaduan = Pengaduan::findOrFail($id);
+
+        if ($pengaduan->bukti_pengaduan && Storage::disk('public')->exists($pengaduan->bukti_pengaduan)) {
+            Storage::disk('public')->delete($pengaduan->bukti_pengaduan);
+        }
+
+        $pengaduan->delete();
+
+        return redirect()->back()->with('success', 'Data pengaduan warga berhasil dihapus.');
     }
 }

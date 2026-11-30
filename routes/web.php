@@ -99,7 +99,10 @@ Route::get('/data-desa', [DataDesaController::class, 'index']);
 Route::get('/peta-desa', [PetaDesaController::class, 'index']);
 Route::get('/umkm', [UmkmController::class, 'index']);
 Route::get('/umkm/{umkm:slug}', [UmkmController::class, 'detail']);
-Route::get('/kontak', [KontakController::class, 'index']);
+Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.index');
+Route::post('/kontak', [KontakController::class, 'store'])->name('kontak.store');
+Route::get('/pengaduan', [KontakController::class, 'index'])->name('pengaduan.index');
+Route::post('/pengaduan', [KontakController::class, 'store'])->name('pengaduan.store');
 Route::get('/layanan', [LayananController::class, 'index']);
 
 
@@ -306,9 +309,10 @@ Route::delete('lkd/{lkd}/members/{member}', [LkdMemberController::class, 'destro
     Route::get('umkm/slug', [AdminUmkmController::class, 'slug']);
     Route::resource('umkm', AdminUmkmController::class);
 
-    /* Kontak */
-    Route::get('kontak', [AdminKontakController::class, 'index']);
-    Route::put('kontak/{id}', [AdminKontakController::class, 'update']);
+    /* Kontak & Pengaduan */
+    Route::get('kontak', [AdminKontakController::class, 'index'])->name('admin.kontak.index');
+    Route::put('kontak/{id}', [AdminKontakController::class, 'update'])->name('admin.kontak.update');
+    Route::delete('kontak/pengaduan/{id}', [AdminKontakController::class, 'destroyPengaduan'])->name('admin.pengaduan.destroy');
 
     /* Video Profile */
     Route::get('video-profile', [AdminVideoProfileController::class, 'index']);
