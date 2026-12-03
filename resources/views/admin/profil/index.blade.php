@@ -21,8 +21,8 @@
 
             <div class="row">
                 <div class="col-lg-4">
-                    <div class="card shadow-lg">
-                        <img src="{{ asset('storage/'. $profil->foto) }}" alt="Foto Profil" class="rounded img-preview py-3" id="preview">
+                    <div class="card shadow-lg text-center p-3">
+                        <img src="{{ $profil && $profil->foto ? asset('storage/'. $profil->foto) : '/assets/img/logo.png' }}" alt="Foto Profil" class="rounded img-preview mx-auto" style="max-height: 240px; object-fit: cover;" id="preview">
                     </div>
                 </div>
                 <div class="col-lg-8">

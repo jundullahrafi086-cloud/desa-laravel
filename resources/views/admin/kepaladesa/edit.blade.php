@@ -36,7 +36,7 @@
         <div class="col-md-4">
           <label class="form-label d-block">Foto Saat Ini</label>
           <div class="ratio ratio-1x1 mb-2">
-            <img src="{{ $item->foto ? asset('storage/'.$item->foto) : 'https://via.placeholder.com/400x400?text=Foto' }}"
+            <img src="{{ $item->foto ? asset('storage/'.$item->foto) : asset('images/placeholder-desa.svg') }}"
                  class="img-fluid" style="object-fit: cover;">
           </div>
           <label class="form-label">Ganti Foto (opsional)</label>

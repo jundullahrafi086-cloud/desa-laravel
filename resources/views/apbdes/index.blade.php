@@ -421,9 +421,9 @@
     @forelse ($items as $item)
       <div class="apbdes-card" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
         <div class="img-container">
-          <img src="{{ $item->gambar ? asset('storage/' . $item->gambar) : asset('images/default-apbdes.jpg') }}" 
+          <img src="{{ $item->gambar ? asset('storage/' . $item->gambar) : asset('images/placeholder-desa.svg') }}" 
                alt="{{ $item->judul }}"
-               onerror="this.src='{{ asset('images/default-apbdes.jpg') }}'">
+               onerror="this.src='{{ asset('images/placeholder-desa.svg') }}'">
         </div>
         
         <div class="card-content">

@@ -58,7 +58,7 @@
                                     <td>{{ $item->isi_pengaduan ?: '-' }}</td>
                                     <td>
                                         @if ($item->bukti_pengaduan)
-                                            <a href="{{ asset('storage/' . $item->bukti_pengaduan) }}"
+                                            <a href="{{ route('admin.pengaduan.bukti', $item->id) }}"
                                                target="_blank"
                                                class="btn btn-sm btn-outline-primary">
                                                 <i class="ti ti-file-check me-1"></i>Lihat Bukti

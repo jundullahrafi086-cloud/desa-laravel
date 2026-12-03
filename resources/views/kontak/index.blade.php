@@ -330,7 +330,7 @@
             </div>
           @endif
 
-          <form action="{{ url('/kontak') }}" method="POST" enctype="multipart/form-data">
+          <form action="{{ route('pengaduan.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <!-- Bagian 1: Identitas Warga -->
@@ -572,25 +572,58 @@
       </div>
     </div>
 
-    <!-- Kolom Informasi Kontak Desa -->
+    <!-- Kolom Informasi Pengaduan via Email & WhatsApp Kantor -->
     <div class="col-lg-4">
       <div class="info-side-card">
         <div class="card-top-header">
           <div class="card-top-icon">
-            <i class="bi bi-building-check"></i>
+            <i class="bi bi-headset"></i>
           </div>
           <div>
-            <h3>Kontak Resmi Desa</h3>
-            <p>Informasi layanan kantor desa</p>
+            <h3>Kanal Pengaduan Kantor</h3>
+            <p>Email & WhatsApp Resmi Kantor Desa</p>
           </div>
         </div>
 
         <div class="info-side-body">
           <p class="text-muted small mb-3">
-            Selain melalui formulir pengaduan online ini, Anda juga dapat menghubungi atau mendatangi Kantor Pemerintah {{ $nm_desa ?? 'Desa Kertamukti' }} pada jam kerja pelayanan.
+            Selain mengisi formulir di samping, Anda juga dapat menyampaikan pengaduan secara langsung melalui <strong>Email Resmi</strong> atau <strong>WhatsApp Kantor {{ $nm_desa ?? 'Desa Kertamukti' }}</strong>:
           </p>
 
           @if($kontak)
+            @php
+              $cleanWa = preg_replace('/[^0-9]/', '', ltrim($kontak->no_hp, '0'));
+              $waUrl = 'https://wa.me/62' . $cleanWa . '?text=' . urlencode('Assalamu\'alaikum Pemerintah ' . ($nm_desa ?? 'Desa Kertamukti') . ', saya ingin menyampaikan pengaduan warga:');
+              $mailUrl = 'mailto:' . $kontak->email . '?subject=' . rawurlencode('Pengaduan Warga - ' . ($nm_desa ?? 'Desa Kertamukti'));
+            @endphp
+
+            <div class="d-grid gap-2 mb-3">
+              <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="btn btn-success fw-semibold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-whatsapp fs-5"></i>
+                <span>Hubungi WhatsApp Kantor Desa</span>
+              </a>
+              <a href="{{ $mailUrl }}" class="btn btn-outline-success fw-semibold py-2 rounded-3 d-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-envelope-paper-fill fs-5"></i>
+                <span>Kirim Email Pengaduan</span>
+              </a>
+            </div>
+
+            <div class="info-item">
+              <i class="bx bx-phone-call"></i>
+              <div>
+                <h5>WhatsApp / Telepon Kantor</h5>
+                <p>+62 {{ ltrim($kontak->no_hp, '0') }}</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <i class="bx bx-envelope"></i>
+              <div>
+                <h5>Email Kantor Desa</h5>
+                <p>{{ $kontak->email }}</p>
+              </div>
+            </div>
+
             <div class="info-item">
               <i class="bx bx-map"></i>
               <div>
@@ -599,31 +632,15 @@
               </div>
             </div>
 
-            <div class="info-item">
-              <i class="bx bx-envelope"></i>
-              <div>
-                <h5>Email Resmi</h5>
-                <p>{{ $kontak->email }}</p>
-              </div>
-            </div>
-
-            <div class="info-item">
-              <i class="bx bx-phone-call"></i>
-              <div>
-                <h5>Nomor Telepon / WhatsApp</h5>
-                <p>+62 {{ ltrim($kontak->no_hp, '0') }}</p>
-              </div>
-            </div>
-
             <div class="mt-3">
               <iframe width="100%"
-                      height="230"
+                      height="210"
                       style="border-radius: 12px; border: 1px solid #e2e8f0; display: block;"
                       frameborder="0"
                       scrolling="no"
                       marginheight="0"
                       marginwidth="0"
-                      src="https://maps.google.com/maps?width=520&amp;height=230&amp;hl=id&amp;q={{ urlencode($kontak->lokasi) }}&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
+                      src="https://maps.google.com/maps?width=520&amp;height=210&amp;hl=id&amp;q={{ urlencode($kontak->lokasi) }}&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"></iframe>
             </div>
           @endif
         </div>

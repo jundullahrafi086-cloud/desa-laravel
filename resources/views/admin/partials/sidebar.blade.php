@@ -224,6 +224,24 @@
                         </li>
 
                         <li class="sidebar-item">
+                            <a class="sidebar-link" href="/admin/permohonan-surat" aria-expanded="false">
+                                <span>
+                                    <i class="ti ti-point"></i>
+                                </span>
+                                <span class="hide-menu">Permohonan Surat</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="/admin/pengaturan-surat" aria-expanded="false">
+                                <span>
+                                    <i class="ti ti-point"></i>
+                                </span>
+                                <span class="hide-menu">Format & Kop Surat</span>
+                            </a>
+                        </li>
+
+                        <li class="sidebar-item">
                             <a class="sidebar-link" href="/admin/gallery" aria-expanded="false">
                                 <span>
                                     <i class="ti ti-point"></i>

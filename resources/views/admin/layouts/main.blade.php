@@ -47,7 +47,7 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@10"></script>
   @include('sweetalert::alert')
   <script>
-		$(".swal-confirm").click(function(e) {
+		$(document).on("click", ".swal-confirm", function(e) {
 			e.preventDefault();
 			var form = $(this).attr('data-form');
 			Swal.fire({

@@ -17,9 +17,10 @@
 @endif
 
 @php
-    // Helper function untuk menampilkan foto
-    function getPhotoUrl($path, $placeholder = 'https://via.placeholder.com/400x400?text=Foto') {
-        return $path ? asset('storage/' . $path) : $placeholder;
+    if (!function_exists('getPhotoUrl')) {
+        function getPhotoUrl($path, $placeholder = null) {
+            return $path ? asset('storage/' . $path) : ($placeholder ?: asset('images/placeholder-desa.svg'));
+        }
     }
 @endphp
 
@@ -112,7 +113,7 @@
           <div class="mb-3">
             <label class="form-label">Cover Saat Ini</label>
             <div class="ratio-container mb-2">
-              <img src="{{ getPhotoUrl($lkd->cover_path, 'https://via.placeholder.com/400x400?text=Cover+LKD') }}"
+              <img src="{{ getPhotoUrl($lkd->cover_path, asset('images/placeholder-desa.svg')) }}"
                    alt="{{ $lkd->judul }}"
                    id="currentCover">
             </div>
@@ -218,7 +219,7 @@
           <tr>
             <td>
               <div class="ratio ratio-1x1" style="width: 60px; height: 60px;">
-                <img src="{{ getPhotoUrl($m->foto_path, 'https://via.placeholder.com/60x60?text=Foto') }}"
+                <img src="{{ getPhotoUrl($m->foto_path, asset('images/placeholder-desa.svg')) }}"
                      class="rounded-circle"
                      alt="{{ $m->nama }}">
               </div>
@@ -313,7 +314,7 @@
               <!-- Preview foto saat ini -->
               <div class="mt-2">
                 <div class="ratio ratio-1x1" style="width: 100px; height: 100px;">
-                  <img src="{{ getPhotoUrl($m->foto_path, 'https://via.placeholder.com/100x100?text=Foto') }}"
+                  <img src="{{ getPhotoUrl($m->foto_path, asset('images/placeholder-desa.svg')) }}"
                        class="img-thumbnail rounded"
                        alt="Foto saat ini">
                 </div>

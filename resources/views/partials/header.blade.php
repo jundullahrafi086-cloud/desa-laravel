@@ -38,10 +38,11 @@
     display: flex; align-items: center;
   }
   .navbar li { position: relative; margin: 0 10px; }
-  .navbar a {
-    display: flex; align-items: center;
+  .navbar a,
+  .navbar a:focus {
+    display: flex; align-items: center; justify-content: center;
     padding: 10px 15px; font-size: 15px; font-weight: 600;
-    color: rgba(255,255,255,0.9); text-decoration: none;
+    color: rgba(255,255,255,0.92); text-decoration: none;
     border-radius: 30px; transition: all 0.3s ease;
     position: relative; overflow: hidden; -webkit-tap-highlight-color: transparent;
   }
@@ -49,35 +50,174 @@
     content:''; position:absolute; top:0; left:0; width:0; height:100%;
     background: rgba(255,255,255,0.2); transition: width 0.3s ease; z-index:-1;
   }
-  .navbar a:hover::before, .navbar a.active::before { width: 100%; }
-  .navbar a:hover, .navbar a.active { color: white; transform: translateY(-2px); }
+  .navbar a:hover::before,
+  .navbar a:focus::before,
+  .navbar a.active::before,
+  .navbar li:hover > a::before { width: 100%; }
+  .navbar a:hover,
+  .navbar a:focus,
+  .navbar a.active,
+  .navbar a.active:focus,
+  .navbar li:hover > a {
+    color: #ffffff !important;
+    padding: 10px 15px;
+    transform: translateY(-2px);
+  }
   /* Dropdown Styles untuk Desktop */
   .navbar .dropdown ul {
     position: absolute; top: 100%; left: 0; background: white; min-width: 220px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 10px; padding: 10px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12); border-radius: 12px; padding: 10px 0;
     opacity: 0; visibility: hidden; transform: translateY(10px);
     transition: all 0.3s ease; z-index: 1000; display: block;
   }
   .navbar .dropdown:hover > ul { opacity: 1; visibility: visible; transform: translateY(0); }
   .navbar .dropdown ul li { margin: 0; padding: 0 10px; }
-  .navbar .dropdown ul a {
-    padding: 10px 15px; font-size: 14px; color: #333; border-radius: 5px; position: relative;
+  .navbar .dropdown ul a,
+  .navbar .dropdown ul a:focus {
+    display: flex; align-items: center; justify-content: flex-start;
+    padding: 10px 15px; font-size: 14px; font-weight: 600;
+    color: #334155 !important; border-radius: 8px; position: relative;
+    margin-left: 0; border: none; background: transparent;
+    transform: none;
   }
-  .navbar .dropdown ul a::before { display: none; }
-  .navbar .dropdown ul a:hover { background: rgba(17,153,142,0.1); color: #11998e; transform: translateX(5px); }
+  .navbar .dropdown ul a::before { display: none !important; }
+  .navbar .dropdown ul a:hover,
+  .navbar .dropdown ul a:focus,
+  .navbar .dropdown ul a.active,
+  .navbar .dropdown ul li:hover > a {
+    background: rgba(17,153,142,0.12) !important;
+    color: #11998e !important;
+    padding: 10px 15px;
+    transform: translateX(4px);
+  }
   /* Chevron Icon */
-  .navbar .dropdown i { margin-left: 5px; font-size: 12px; transition: transform 0.3s ease; }
-  .navbar .dropdown:hover i { transform: rotate(180deg); }
-  /* Login Button */
-  .navbar li:last-child a {
-    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
-    padding: 8px 20px; border-radius: 30px; margin-left: 10px;
+  .navbar .dropdown > a > i.bi-chevron-down { margin-left: 6px; font-size: 12px; transition: transform 0.3s ease; }
+  .navbar .dropdown:hover > a > i.bi-chevron-down { transform: rotate(180deg); }
+  /* Notifikasi Lonceng Warga */
+  .navbar .notif-dropdown > a,
+  .navbar .notif-dropdown > a:hover,
+  .navbar .notif-dropdown > a:focus,
+  .navbar .notif-dropdown:hover > a {
+    padding: 8px 12px !important;
+    position: relative;
+    overflow: visible !important;
   }
-  .navbar li:last-child a:hover { background: white; color: #11998e; }
+  .navbar .notif-dropdown > a::before {
+    border-radius: 30px;
+  }
+  .navbar .notif-badge-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 19px;
+    height: 19px;
+    line-height: 19px;
+    border-radius: 999px;
+    text-align: center;
+    padding: 0 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+    z-index: 2;
+  }
+  .navbar .notif-dropdown > ul.notif-menu {
+    min-width: 330px;
+    max-width: 360px;
+    right: 0;
+    left: auto;
+    padding: 0;
+    overflow: hidden;
+  }
+  .navbar .notif-menu-header {
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .navbar .notif-menu-list {
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  .navbar .notif-menu-item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    color: #334155;
+    white-space: normal;
+  }
+  .navbar .notif-menu-item.unread {
+    background: #f0fdf4;
+  }
+  .navbar .dropdown ul.notif-menu a.notif-download-link,
+  .navbar .dropdown ul.notif-menu a.notif-download-link:focus {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 6px 12px !important;
+    background: #11998e !important;
+    color: #ffffff !important;
+    border-radius: 6px !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    transform: none !important;
+  }
+  .navbar .dropdown ul.notif-menu a.notif-download-link:hover {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    padding: 6px 12px !important;
+    transform: translateY(-1px) !important;
+  }
+  .navbar .notif-menu-footer {
+    padding: 10px 16px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .navbar .dropdown ul.notif-menu .notif-menu-footer a,
+  .navbar .dropdown ul.notif-menu .notif-menu-footer a:hover {
+    font-size: 12px !important;
+    padding: 4px 8px !important;
+    color: #11998e !important;
+    transform: none !important;
+  }
+  /* Login / User Button (hanya untuk item terakhir di level utama navbar) */
+  .navbar > ul > li:last-child > a,
+  .navbar > ul > li:last-child > a:focus {
+    background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+    padding: 8px 20px !important; border-radius: 30px; margin-left: 10px;
+  }
+  .navbar > ul > li:last-child > a:hover,
+  .navbar > ul > li:last-child:hover > a {
+    background: white !important;
+    color: #11998e !important;
+    padding: 8px 20px !important;
+  }
   /* Mobile Toggle (ikon hamburger di header) */
   .mobile-nav-toggle {
     display: none; color: white; font-size: 28px; cursor: pointer; line-height: 0;
     transition: 0.3s; -webkit-tap-highlight-color: transparent; z-index: 1001; position: relative;
+  }
+  .mobile-notif-dot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 11px;
+    height: 11px;
+    background: #ef4444;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
   }
   /* Sidebar Styles untuk Mobile - Hidden by default */
   .sidebar-overlay {
@@ -120,7 +260,11 @@
   /* Responsive Styles - Laptop / Small Desktop */
   @media (max-width: 1200px) and (min-width: 993px) {
     .navbar li { margin: 0 3px; }
-    .navbar a { padding: 8px 10px; font-size: 13.5px; }
+    .navbar a,
+    .navbar a:focus,
+    .navbar a:hover,
+    .navbar a.active,
+    .navbar li:hover > a { padding: 8px 10px; font-size: 13.5px; }
     .logo img { height: 52px; }
     .logo h1 { font-size: 1.15rem; }
   }
@@ -243,15 +387,111 @@
           </ul>
         </li>
         <li><a class="nav-link scrollto {{ request()->is('umkm*') ? 'active' : '' }}" href="/umkm">UMKM</a></li>
-        <li><a class="nav-link scrollto {{ request()->is('layanan*') ? 'active' : '' }}" href="/layanan">Layanan</a></li>
-        <li><a class="nav-link scrollto {{ request()->is('kontak*', 'pengaduan*') ? 'active' : '' }}" href="/kontak">Pengaduan</a></li>
+        <li class="dropdown">
+          <a href="#" class="{{ request()->is('layanan*','kontak*','pengaduan*') ? 'active' : '' }}"><span>Layanan</span> <i class="bi bi-chevron-down"></i></a>
+          <ul>
+            <li><a href="/layanan">Layanan Umum</a></li>
+            <li><a href="/pengaduan">Pengaduan</a></li>
+          </ul>
+        </li>
         @auth
-          <li><a href="/dashboard" class="nav-link scrollto">Dashboard</a></li>
+          @if(auth()->user()->isAdmin())
+            <li><a href="/dashboard" class="nav-link scrollto">Dashboard</a></li>
+          @else
+            <!-- Lonceng Notifikasi Surat Warga -->
+            <li class="dropdown notif-dropdown">
+              <a href="/layanan#riwayat-pengajuan" title="Notifikasi Pengajuan Surat">
+                <i class="bi bi-bell-fill fs-5"></i>
+                @if(($unreadNotifCount ?? 0) > 0)
+                  <span class="notif-badge-count">{{ $unreadNotifCount }}</span>
+                @endif
+              </a>
+              <ul class="notif-menu">
+                <li class="p-0">
+                  <div class="notif-menu-header">
+                    <span><i class="bi bi-bell me-1 text-success"></i>Notifikasi Surat</span>
+                    @if(($unreadNotifCount ?? 0) > 0)
+                      <span class="badge bg-danger rounded-pill">{{ $unreadNotifCount }} Baru</span>
+                    @endif
+                  </div>
+                  <div class="notif-menu-list">
+                    @if(isset($wargaNotifs) && $wargaNotifs->count() > 0)
+                      @foreach($wargaNotifs as $notif)
+                        <div class="notif-menu-item {{ !$notif->notif_read ? 'unread' : '' }}">
+                          @if($notif->status === 'diterima')
+                            <span class="badge bg-success mb-1">Diterima (ACC)</span>
+                            <div class="fw-bold text-dark">{{ $notif->jenis_surat }}</div>
+                            <div class="text-muted small">No. Surat: {{ $notif->nomor_surat }}</div>
+                            <a href="{{ route('layanan.surat.download', $notif->id) }}?autodownload=1"
+                               target="_blank"
+                               class="notif-download-link">
+                              <i class="bi bi-download"></i> Download Surat (PDF)
+                            </a>
+                          @else
+                            <span class="badge bg-danger mb-1">Ditolak</span>
+                            <div class="fw-bold text-dark">{{ $notif->jenis_surat }}</div>
+                            <div class="text-danger small">Alasan: {{ \Illuminate\Support\Str::limit($notif->catatan_admin, 80) }}</div>
+                          @endif
+                        </div>
+                      @endforeach
+                    @else
+                      <div class="notif-menu-item text-center text-muted py-3">
+                        Belum ada notifikasi surat diterima/ditolak.
+                      </div>
+                    @endif
+                  </div>
+                  <div class="notif-menu-footer">
+                    <a href="/layanan#riwayat-pengajuan">Lihat Riwayat Surat</a>
+                    @if(($unreadNotifCount ?? 0) > 0)
+                      <a href="#" onclick="event.preventDefault(); document.getElementById('mark-notif-read-form').submit();">
+                        Tandai Dibaca
+                      </a>
+                    @endif
+                  </div>
+                </li>
+              </ul>
+            </li>
+
+            <li class="dropdown">
+              <a href="#">
+                <span class="d-inline-flex align-items-center gap-1">
+                  @if(auth()->user()->foto)
+                    <img src="{{ asset('storage/' . auth()->user()->foto) }}" alt="Foto" style="width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.5px solid rgba(255,255,255,0.8);">
+                  @else
+                    <i class="bi bi-person-circle"></i>
+                  @endif
+                  {{ \Illuminate\Support\Str::limit(auth()->user()->name, 14) }}
+                </span>
+                <i class="bi bi-chevron-down"></i>
+              </a>
+              <ul style="right: 0; left: auto;">
+                <li><a href="/profil-warga"><i class="bi bi-person-gear me-2"></i>Profil Saya</a></li>
+                <li><a href="/layanan#riwayat-pengajuan"><i class="bi bi-file-earmark-text me-2"></i>Status &amp; Riwayat Surat</a></li>
+                <li>
+                  <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('warga-logout-form').submit();" class="text-danger">
+                    <i class="bi bi-box-arrow-right me-2"></i>Keluar
+                  </a>
+                </li>
+              </ul>
+            </li>
+          @endif
         @else
           <li><a href="/login" class="nav-link scrollto">Masuk</a></li>
         @endauth
       </ul>
-      <i class="bi bi-list mobile-nav-toggle"></i>
+      @auth
+        <form id="warga-logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+          @csrf
+        </form>
+        <form id="mark-notif-read-form" action="{{ route('layanan.notif.read') }}" method="POST" class="d-none">
+          @csrf
+        </form>
+      @endauth
+      <i class="bi bi-list mobile-nav-toggle">
+        @if(($unreadNotifCount ?? 0) > 0)
+          <span class="mobile-notif-dot"></span>
+        @endif
+      </i>
     </nav>
   </div>
 </header>
@@ -291,10 +531,32 @@
       </ul>
     </li>
     <li><a href="/umkm" class="{{ request()->is('umkm*') ? 'active' : '' }}">UMKM</a></li>
-    <li><a href="/layanan" class="{{ request()->is('layanan*') ? 'active' : '' }}">Layanan</a></li>
-    <li><a href="/kontak" class="{{ request()->is('kontak*', 'pengaduan*') ? 'active' : '' }}">Pengaduan</a></li>
+    <li class="dropdown">
+      <a href="#" class="{{ request()->is('layanan*','kontak*','pengaduan*') ? 'active' : '' }}"><span>Layanan</span> <i class="bi bi-chevron-down"></i></a>
+      <ul>
+        <li><a href="/layanan">Layanan Umum</a></li>
+        <li><a href="/pengaduan">Pengaduan</a></li>
+      </ul>
+    </li>
     @auth
-      <li><a href="/dashboard">Dashboard Admin</a></li>
+      @if(auth()->user()->isAdmin())
+        <li><a href="/dashboard">Dashboard Admin</a></li>
+      @else
+        <li><a href="/profil-warga"><i class="bi bi-person-gear me-2"></i>Profil Saya ({{ \Illuminate\Support\Str::limit(auth()->user()->name, 14) }})</a></li>
+        <li>
+          <a href="/layanan#riwayat-pengajuan" class="d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-bell-fill me-2"></i>Notifikasi & Status Surat</span>
+            @if(($unreadNotifCount ?? 0) > 0)
+              <span class="badge bg-danger rounded-pill">{{ $unreadNotifCount }}</span>
+            @endif
+          </a>
+        </li>
+        <li>
+          <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('warga-logout-form').submit();">
+            <i class="bi bi-box-arrow-right me-2"></i>Keluar Akun
+          </a>
+        </li>
+      @endif
     @else
       <li><a href="/login">Masuk</a></li>
     @endauth

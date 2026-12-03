@@ -21,7 +21,7 @@
             <div class="col-md-4 col-lg-3">
               <div class="card shadow-lg h-100">
                 <div class="ratio ratio-1x1">
-                  <img src="{{ $item->foto ? asset('storage/'.$item->foto) : 'https://via.placeholder.com/400x400?text=Foto' }}"
+                  <img src="{{ $item->foto ? asset('storage/'.$item->foto) : asset('images/placeholder-desa.svg') }}"
                        alt="Foto Kepala Desa" class="img-fluid" style="object-fit: cover;">
                 </div>
                 <div class="card-body">

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6f7f4"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" rx="16" fill="url(#bg)"/>
+  <circle cx="200" cy="120" r="42" fill="#11998e" opacity="0.18"/>
+  <path d="M180 128 l14-18 l12 14 l8-10 l16 20 H172 Z" fill="#11998e" opacity="0.75"/>
+  <circle cx="212" cy="106" r="6" fill="#11998e" opacity="0.75"/>
+  <text x="200" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f766e">Portal Desa Kertamukti</text>
+  <text x="200" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Belum ada gambar tersedia</text>
+</svg>

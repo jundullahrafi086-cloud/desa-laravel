@@ -3,23 +3,13 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 
 class LoginController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Login Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles authenticating users for the application and
-    | redirecting them to your home screen. The controller uses a trait
-    | to conveniently provide its functionality to your applications.
-    |
-    */
-
     use AuthenticatesUsers;
 
     /**
@@ -41,8 +31,16 @@ class LoginController extends Controller
 
     protected function authenticated(Request $request, $user)
     {
-        alert()->toast('Anda Login Sebagai ' .$user->name, 'success');
+        User::ensureWargaColumns();
 
-        return redirect($this->redirectTo);
+        if (function_exists('alert')) {
+            alert()->toast('Selamat datang, ' . $user->name, 'success');
+        }
+
+        if ($user->isAdmin()) {
+            return redirect('/dashboard');
+        }
+
+        return redirect('/layanan')->with('success', 'Selamat datang, ' . $user->name . '! Silakan pilih layanan surat yang ingin diajukan.');
     }
 }

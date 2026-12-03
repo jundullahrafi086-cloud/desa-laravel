@@ -262,7 +262,7 @@
         </a>
       </div>
       <div class="col-lg-3 col-md-6">
-        <a href="{{ url('kontak') }}" class="text-decoration-none d-block h-100">
+        <a href="{{ url('pengaduan') }}" class="text-decoration-none d-block h-100">
           <div class="icon-box h-100">
             <div class="icon"><i class="bi bi-telephone-forward"></i></div>
             <h4 class="title mb-0">Pengaduan</h4>

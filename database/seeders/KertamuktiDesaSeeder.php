@@ -1418,6 +1418,11 @@ HTML;
                 $table->timestamps();
             });
         }
+
+        // 23. users role & identitas warga + surat_settings + permohonan_surats
+        \App\Models\User::ensureWargaColumns();
+        \App\Models\SuratSetting::getCurrent();
+        \App\Models\PermohonanSurat::ensureTableExists();
     }
 
     /**

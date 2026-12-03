@@ -20,10 +20,10 @@ use App\Http\Controllers\VisiMisiController;
 use App\Http\Controllers\PerangkatDesaController;
 use App\Http\Controllers\DataDesaController;
 use App\Http\Controllers\PetaDesaController;
-use App\Http\Controllers\PerpusController;
 use App\Http\Controllers\UmkmController;
 use App\Http\Controllers\KontakController;
 use App\Http\Controllers\LayananController;
+use App\Http\Controllers\WargaProfilController;
 use App\Http\Controllers\GalleryController;       // publik
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\AnggaranController;      // publik APBDes
@@ -49,11 +49,12 @@ use App\Http\Controllers\AdminPetaController;
 use App\Http\Controllers\AdminUmkmController;
 use App\Http\Controllers\AdminKontakController;
 use App\Http\Controllers\AdminLayananController;
+use App\Http\Controllers\AdminSuratSettingController;
+use App\Http\Controllers\AdminPermohonanSuratController;
 // ⬇️ Untuk menghindari error missing import, bagian Gallery Admin akan pakai FQCN langsung di route.
 use App\Http\Controllers\AdminAnnouncementController;
 use App\Http\Controllers\AdminAnggaranController;
 use App\Http\Controllers\AdminPekerjaanController;
-use App\Http\Controllers\AdminPerpusController;
 use App\Http\Controllers\AdminJenisKelaminController;
 use App\Http\Controllers\AdminAgamaController;
 use App\Http\Controllers\AdminVideoProfileController;
@@ -78,9 +79,6 @@ Route::get('/berita', [BeritaController::class, 'index']);
 Route::get('/berita/{beritas:slug}', [BeritaController::class, 'berita']);
 Route::post('/berita/{slug}', [CommentController::class, 'comment']);
 Route::post('/berita/{slug}/reply', [CommentController::class, 'commentReply']);
-Route::get('/perpus', [PerpusController::class, 'index'])->name('perpus.index');
-// (opsional) detail buku:
-Route::get('/perpus/{slug}', [PerpusController::class, 'show'])->name('perpus.show');
 
 // LKD (Publik)
 Route::get('/lkd', [LkdPublicController::class, 'index'])->name('lkd.index');
@@ -103,7 +101,18 @@ Route::get('/kontak', [KontakController::class, 'index'])->name('kontak.index');
 Route::post('/kontak', [KontakController::class, 'store'])->name('kontak.store');
 Route::get('/pengaduan', [KontakController::class, 'index'])->name('pengaduan.index');
 Route::post('/pengaduan', [KontakController::class, 'store'])->name('pengaduan.store');
-Route::get('/layanan', [LayananController::class, 'index']);
+Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.publik.index');
+Route::post('/layanan/ajukan', [LayananController::class, 'store'])->middleware('auth')->name('layanan.ajukan');
+Route::post('/layanan/notifikasi/baca', [LayananController::class, 'markNotificationsRead'])->middleware('auth')->name('layanan.notif.read');
+Route::get('/layanan/permohonan/{id}/lampiran', [LayananController::class, 'showLampiran'])->middleware('auth')->name('layanan.permohonan.lampiran');
+Route::get('/layanan/surat/{id}/download', [LayananController::class, 'downloadSurat'])->middleware('auth')->name('layanan.surat.download');
+
+// Profil Akun Warga
+Route::middleware('auth')->group(function () {
+    Route::get('/profil-warga', [WargaProfilController::class, 'index'])->name('warga.profil.index');
+    Route::put('/profil-warga', [WargaProfilController::class, 'update'])->name('warga.profil.update');
+    Route::put('/profil-warga/password', [WargaProfilController::class, 'updatePassword'])->name('warga.profil.password');
+});
 
 
 /* GALERI (Publik) */
@@ -123,6 +132,15 @@ Route::get('/apbdesa/{anggaran:slug}/download', [AnggaranController::class, 'dow
 Route::get('/storage/{path}', function ($path) {
     // Bersihkan dan normalisasi path (tangani double slashes jika ada)
     $normalized = preg_replace('#/+#', '/', ltrim($path, '/'));
+
+    // Blokir akses publik langsung ke dokumen privat warga (KTP/KK/Bukti Pengaduan)
+    if (
+        str_starts_with($normalized, 'bukti-pengaduan/') ||
+        str_starts_with($normalized, 'lampiran-surat/') ||
+        str_starts_with($normalized, 'private/')
+    ) {
+        abort(403, 'Akses langsung ke dokumen privat tidak diizinkan.');
+    }
 
     $candidates = [
         storage_path('app/public/' . $normalized),
@@ -156,7 +174,7 @@ Route::get('/storage/{path}', function ($path) {
     ]);
 })->where('path', '.*');
 
-// Route bantuan untuk membuat storage link di hosting via browser
+// Route bantuan untuk membuat storage link di hosting via browser (KHUSUS ADMIN)
 Route::get('/linkstorage', function () {
     $link = public_path('storage');
     if (is_link($link) || file_exists($link)) {
@@ -178,7 +196,7 @@ Route::get('/linkstorage', function () {
             . '<li>Hapus <code>symlink</code> dari daftar fungsi yang dinonaktifkan, lalu klik <b>Save</b>.</li>'
             . '<li>Refresh halaman ini (<code>/linkstorage</code>).</li>'
             . '</ol>'
-            . '<br><a href="/" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Beranda</a>'
+            . '<br><a href="/dashboard" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Dashboard</a>'
             . '</div>';
     }
 
@@ -187,48 +205,48 @@ Route::get('/linkstorage', function () {
         return '<div style="font-family:sans-serif;padding:30px;max-width:650px;margin:40px auto;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:8px;">'
             . '<h2 style="color:#16a34a;margin-top:0;">✅ Sukses!</h2>'
             . '<p>Storage link (symlink) telah berhasil dibuat:</p>'
-            . '<pre style="background:#e2e8f0;padding:10px;border-radius:4px;">' . \Illuminate\Support\Facades\Artisan::output() . '</pre>'
-            . '<br><a href="/" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Beranda</a>'
+            . '<pre style="background:#e2e8f0;padding:10px;border-radius:4px;">' . htmlspecialchars(\Illuminate\Support\Facades\Artisan::output()) . '</pre>'
+            . '<br><a href="/dashboard" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Dashboard</a>'
             . '</div>';
     } catch (\Throwable $e) {
         return '<div style="font-family:sans-serif;padding:30px;max-width:650px;margin:40px auto;border:1px solid #fecaca;background:#fef2f2;border-radius:8px;">'
             . '<h2 style="color:#dc2626;margin-top:0;">Gagal</h2>'
-            . '<p>' . htmlspecialchars($e->getMessage()) . '</p>'
-            . '<p><i>Namun jangan khawatir, gambar tetap akan ditampilkan melalui rute internal Laravel.</i></p>'
-            . '<br><a href="/" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Beranda</a>'
+            . '<p>Terjadi kendala saat membuat symlink. Gambar tetap ditampilkan melalui rute internal Laravel.</p>'
+            . '<br><a href="/dashboard" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Dashboard</a>'
             . '</div>';
     }
-});
+})->middleware(['auth', 'admin']);
 
-// Route bantuan untuk menjalankan Seeder Desa Kertamukti via browser di hosting
+// Route bantuan untuk menjalankan Seeder Desa Kertamukti via browser di hosting (KHUSUS ADMIN)
 Route::get('/seed-kertamukti', function () {
     try {
         $seeder = new \Database\Seeders\KertamuktiDesaSeeder();
         $seeder->run();
         return '<div style="font-family:sans-serif;padding:30px;max-width:650px;margin:40px auto;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:8px;">'
             . '<h2 style="color:#16a34a;margin-top:0;">✅ Seeder Desa Kertamukti Berhasil Dijalankan!</h2>'
-            . '<p>Seluruh data profil, sejarah, 10 riwayat kepala desa, 6 kedusunan (Kertamukti, Cibuyut, Karangmukti, Sukamaju, Jamilega, Mulyarasa), demografi (5.190 jiwa), perangkat desa, LKD, layanan, berita, pengumuman, UMKM, APBDes, dan perpustakaan telah berhasil diisi ke database.</p>'
-            . '<br><a href="/" style="display:inline-block;padding:10px 20px;background:#16a34a;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Lihat Beranda Desa Kertamukti</a>'
+            . '<p>Seluruh data profil, sejarah, 10 riwayat kepala desa, 6 kedusunan, demografi, perangkat desa, LKD, layanan, berita, pengumuman, UMKM, APBDes, dan tabel layanan surat/pengaduan telah berhasil disinkronkan ke database.</p>'
+            . '<br><a href="/dashboard" style="display:inline-block;padding:10px 20px;background:#16a34a;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Dashboard Admin</a>'
             . '</div>';
     } catch (\Throwable $e) {
+        \Illuminate\Support\Facades\Log::error('Seed Kertamukti error: ' . $e->getMessage());
         return '<div style="font-family:sans-serif;padding:30px;max-width:650px;margin:40px auto;border:1px solid #fecaca;background:#fef2f2;border-radius:8px;">'
             . '<h2 style="color:#dc2626;margin-top:0;">Gagal Menjalankan Seeder</h2>'
-            . '<p>' . htmlspecialchars($e->getMessage()) . '</p>'
-            . '<pre style="font-size:12px;overflow:auto;">' . htmlspecialchars($e->getTraceAsString()) . '</pre>'
+            . '<p>Terjadi kesalahan saat menjalankan seeder. Silakan periksa log aplikasi pada server.</p>'
+            . '<br><a href="/dashboard" style="display:inline-block;padding:10px 20px;background:#2563eb;color:#fff;text-decoration:none;border-radius:5px;font-weight:bold;">Kembali ke Dashboard Admin</a>'
             . '</div>';
     }
-});
+})->middleware(['auth', 'admin']);
 
 /* =====================
  * AUTH & DASHBOARD
  * ===================== */
 Auth::routes();
-Route::get('/dashboard', [HomeController::class, 'index'])->name('dashboard');
+Route::get('/dashboard', [HomeController::class, 'index'])->middleware(['auth', 'admin'])->name('dashboard');
 
 /* =====================
  * ADMIN AREA (auth)
  * ===================== */
-Route::prefix('admin')->middleware(['auth'])->group(function () {
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', fn() => redirect()->route('dashboard'));
 
     /* Slider */
@@ -237,13 +255,6 @@ Route::prefix('admin')->middleware(['auth'])->group(function () {
     /* Berita */
     Route::get('berita/slug', [AdminBeritaController::class, 'slug']);
     Route::resource('berita', AdminBeritaController::class);
-
-    Route::get('perpus/slug', [AdminPerpusController::class, 'slug'])->name('admin.perpus.slug');
-
-    // Resource (pakai parameter khusus agar tidak bentrok nama)
-    Route::resource('perpus', AdminPerpusController::class)
-        ->parameters(['perpus' => 'perpu'])
-        ->names('admin.perpus');
 
     /* Kategori */
     Route::get('kategori/slug', [AdminKategoriController::class, 'slug']);
@@ -312,6 +323,7 @@ Route::delete('lkd/{lkd}/members/{member}', [LkdMemberController::class, 'destro
     /* Kontak & Pengaduan */
     Route::get('kontak', [AdminKontakController::class, 'index'])->name('admin.kontak.index');
     Route::put('kontak/{id}', [AdminKontakController::class, 'update'])->name('admin.kontak.update');
+    Route::get('kontak/pengaduan/{id}/bukti', [AdminKontakController::class, 'showBukti'])->name('admin.pengaduan.bukti');
     Route::delete('kontak/pengaduan/{id}', [AdminKontakController::class, 'destroyPengaduan'])->name('admin.pengaduan.destroy');
 
     /* Video Profile */
@@ -327,8 +339,14 @@ Route::delete('lkd/{lkd}/members/{member}', [LkdMemberController::class, 'destro
     Route::put('profil/{id}', [AdminProfilController::class, 'update']);
     Route::put('profil', [AdminProfilController::class, 'changePassword']); // atau POST ke 'profil/password'
 
-    /* Layanan */
+    /* Layanan & Format Kop Surat */
     Route::resource('layanan', AdminLayananController::class);
+    Route::get('pengaturan-surat', [AdminSuratSettingController::class, 'index'])->name('admin.pengaturan-surat.index');
+    Route::put('pengaturan-surat', [AdminSuratSettingController::class, 'update'])->name('admin.pengaturan-surat.update');
+    Route::get('permohonan-surat', [AdminPermohonanSuratController::class, 'index'])->name('admin.permohonan-surat.index');
+    Route::put('permohonan-surat/{id}/approve', [AdminPermohonanSuratController::class, 'approve'])->name('admin.permohonan-surat.approve');
+    Route::put('permohonan-surat/{id}/reject', [AdminPermohonanSuratController::class, 'reject'])->name('admin.permohonan-surat.reject');
+    Route::delete('permohonan-surat/{id}', [AdminPermohonanSuratController::class, 'destroy'])->name('admin.permohonan-surat.destroy');
 
     /* =====================
      * GALLERY (ADMIN) — gunakan FQCN agar tidak error missing import

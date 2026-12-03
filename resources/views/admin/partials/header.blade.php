@@ -6,11 +6,26 @@
             <i class="ti ti-menu-2"></i>
           </a>
         </li>
-        <li class="nav-item">
-          <a class="nav-link nav-icon-hover" href="javascript:void(0)">
+        <li class="nav-item dropdown">
+          <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="adminNotifDrop" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi Layanan & Pengaduan">
             <i class="ti ti-bell-ringing"></i>
-            <div class="notification bg-primary rounded-circle"></div>
+            @if(($adminPendingSuratCount ?? 0) > 0)
+              <div class="notification bg-danger rounded-circle"></div>
+            @endif
           </a>
+          <div class="dropdown-menu dropdown-menu-start dropdown-menu-animate-up" aria-labelledby="adminNotifDrop" style="min-width: 280px;">
+            <div class="message-body p-2">
+              <div class="px-2 py-1 fw-bold small text-muted border-bottom mb-1">Notifikasi Layanan Warga</div>
+              <a href="/admin/permohonan-surat" class="d-flex align-items-center justify-content-between gap-2 dropdown-item rounded">
+                <span><i class="ti ti-file-text me-1 text-primary"></i>Permohonan Surat Menunggu</span>
+                <span class="badge {{ ($adminPendingSuratCount ?? 0) > 0 ? 'bg-danger' : 'bg-secondary' }} rounded-pill">{{ $adminPendingSuratCount ?? 0 }}</span>
+              </a>
+              <a href="/admin/kontak" class="d-flex align-items-center justify-content-between gap-2 dropdown-item rounded">
+                <span><i class="ti ti-mail-forward me-1 text-success"></i>Pengaduan Warga Masuk</span>
+                <span class="badge bg-info rounded-pill">{{ $adminTotalPengaduanCount ?? 0 }}</span>
+              </a>
+            </div>
+          </div>
         </li>
       </ul>
       <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
@@ -19,7 +34,7 @@
           <li class="nav-item dropdown">
             <a class="nav-link nav-icon-hover" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown"
               aria-expanded="false">
-              <img src="{{ asset('storage/' . $foto->foto) }}" alt="" width="35" height="35" class="rounded-circle">
+              <img src="{{ ($foto && $foto->foto) ? asset('storage/' . $foto->foto) : '/assets/img/logo.png' }}" alt="Foto Admin" width="35" height="35" class="rounded-circle" style="object-fit: cover;">
             </a>
             <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2">
               <div class="message-body">
@@ -42,7 +57,7 @@
                                 document.getElementById('logout-form').submit();
                             }
                         });">
-                    <i class="fas fa-sign-out-alt"></i> {{ __('Keluar') }}
+                    <i class="ti ti-logout fs-6"></i> {{ __('Keluar') }}
                 </a>
                 <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                     @csrf

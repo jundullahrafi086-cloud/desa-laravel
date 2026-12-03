@@ -13,12 +13,18 @@ class Pengaduan extends Model
 
     protected $table = 'pengaduans';
     protected $guarded = ['id'];
+    protected static bool $tableVerified = false;
 
     /**
      * Pastikan tabel pengaduans tersedia di database.
      */
     public static function ensureTableExists(): void
     {
+        if (self::$tableVerified) {
+            return;
+        }
+        self::$tableVerified = true;
+
         if (!Schema::hasTable('pengaduans')) {
             Schema::create('pengaduans', function (Blueprint $table) {
                 $table->id();

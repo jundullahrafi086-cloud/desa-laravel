@@ -2,9 +2,10 @@
 @section('title','Lembaga Kemasyarakatan Desa (LKD)')
 @section('content')
 @php
-  // Helper function untuk menampilkan foto (sesuai pola sebelumnya)
-  function getPhotoUrl($path, $placeholder = 'https://via.placeholder.com/400x300?text=Cover+LKD') {
-    return $path ? asset('storage/' . $path) : $placeholder;
+  if (!function_exists('getPhotoUrl')) {
+    function getPhotoUrl($path, $placeholder = null) {
+      return $path ? asset('storage/' . $path) : ($placeholder ?: asset('images/placeholder-desa.svg'));
+    }
   }
 @endphp
 <style>
@@ -382,7 +383,7 @@
             
             <!-- Cover Image -->
             @if($lkd->cover_path)
-              <img src="{{ getPhotoUrl($lkd->cover_path, 'https://via.placeholder.com/400x300?text=Cover+LKD') }}" 
+              <img src="{{ getPhotoUrl($lkd->cover_path, asset('images/placeholder-desa.svg')) }}" 
                    class="card-img-top" 
                    alt="{{ $lkd->judul }}">
             @else

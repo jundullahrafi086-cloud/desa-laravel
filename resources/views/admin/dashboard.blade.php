@@ -76,6 +76,50 @@
 </div>
 
 <div class="row">
+  <div class="col-lg-6">
+    <a href="/admin/permohonan-surat" class="text-decoration-none">
+      <div class="card overflow-hidden bg-info text-white">
+        <div class="card-body p-4">
+          <h5 class="card-title mb-9 fw-semibold text-white">Permohonan Surat Menunggu ACC</h5>
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h4 class="fw-semibold mb-1 text-white">{{ $totalSuratMenunggu ?? 0 }}</h4>
+              <small class="text-white-50">Klik untuk verifikasi &amp; ACC surat warga</small>
+            </div>
+            <div class="col-4">
+              <div class="d-flex justify-content-center">
+                  <i class="ti ti-file-check" style="font-size: 2.2rem;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <div class="col-lg-6">
+    <a href="/admin/kontak" class="text-decoration-none">
+      <div class="card overflow-hidden bg-secondary text-white">
+        <div class="card-body p-4">
+          <h5 class="card-title mb-9 fw-semibold text-white">Pengaduan Warga Masuk</h5>
+          <div class="row align-items-center">
+            <div class="col-8">
+              <h4 class="fw-semibold mb-1 text-white">{{ $totalPengaduan ?? 0 }}</h4>
+              <small class="text-white-50">Klik untuk melihat daftar pengaduan warga</small>
+            </div>
+            <div class="col-4">
+              <div class="d-flex justify-content-center">
+                  <i class="ti ti-mail-forward" style="font-size: 2.2rem;"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="row">
   <div class="col-lg-8 d-flex align-items-stretch">
     <div class="card w-100">
       <div class="card-header">

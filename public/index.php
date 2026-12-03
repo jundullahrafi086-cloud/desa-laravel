@@ -48,6 +48,12 @@ $app = require_once __DIR__.'/../bootstrap/app.php';
 
 $kernel = $app->make(Kernel::class);
 
+if (PHP_SAPI === 'cli-server') {
+    $_SERVER['SCRIPT_FILENAME'] = __FILE__;
+    $_SERVER['SCRIPT_NAME'] = '/index.php';
+    $_SERVER['PHP_SELF'] = '/index.php';
+}
+
 $response = $kernel->handle(
     $request = Request::capture()
 )->send();

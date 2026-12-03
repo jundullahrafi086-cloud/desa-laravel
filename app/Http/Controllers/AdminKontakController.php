@@ -26,7 +26,7 @@ class AdminKontakController extends Controller
         $kontak = Kontak::find($id);
         $validator = Validator::make($request->all(), [
             'lokasi'    => 'required',
-            'email'     => 'required|email:rfc,dns',
+            'email'     => 'required|email',
             'no_hp'     => 'required'
         ], [
             'lokasi.required'   => 'Wajib menambahkan lokasi desa !',
@@ -48,12 +48,41 @@ class AdminKontakController extends Controller
         return redirect()->back()->with('success', 'Berhasil memperbarui data kontak desa');
     }
 
+    public function showBukti($id)
+    {
+        $pengaduan = Pengaduan::findOrFail($id);
+
+        if (!$pengaduan->bukti_pengaduan) {
+            abort(404);
+        }
+
+        $filePath = null;
+        if (Storage::disk('local')->exists($pengaduan->bukti_pengaduan)) {
+            $filePath = Storage::disk('local')->path($pengaduan->bukti_pengaduan);
+        } elseif (Storage::disk('public')->exists($pengaduan->bukti_pengaduan)) {
+            $filePath = Storage::disk('public')->path($pengaduan->bukti_pengaduan);
+        }
+
+        if (!$filePath || !is_file($filePath)) {
+            abort(404);
+        }
+
+        return response()->file($filePath, [
+            'Cache-Control' => 'private, no-store, max-age=0',
+        ]);
+    }
+
     public function destroyPengaduan($id)
     {
         $pengaduan = Pengaduan::findOrFail($id);
 
-        if ($pengaduan->bukti_pengaduan && Storage::disk('public')->exists($pengaduan->bukti_pengaduan)) {
-            Storage::disk('public')->delete($pengaduan->bukti_pengaduan);
+        if ($pengaduan->bukti_pengaduan) {
+            if (Storage::disk('local')->exists($pengaduan->bukti_pengaduan)) {
+                Storage::disk('local')->delete($pengaduan->bukti_pengaduan);
+            }
+            if (Storage::disk('public')->exists($pengaduan->bukti_pengaduan)) {
+                Storage::disk('public')->delete($pengaduan->bukti_pengaduan);
+            }
         }
 
         $pengaduan->delete();

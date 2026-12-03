@@ -53,7 +53,7 @@ class KontakController extends Controller
             $file      = $request->file('bukti_pengaduan');
             $extension = $file->getClientOriginalExtension();
             $fileName  = 'pengaduan-' . time() . '-' . uniqid() . '.' . $extension;
-            $buktiPath = $file->storeAs('bukti-pengaduan', $fileName, 'public');
+            $buktiPath = $file->storeAs('private/bukti-pengaduan', $fileName, 'local');
         }
 
         Pengaduan::ensureTableExists();

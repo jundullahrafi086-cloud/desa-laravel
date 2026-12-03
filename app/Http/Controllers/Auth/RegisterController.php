@@ -3,25 +3,14 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Providers\RouteServiceProvider;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 
 class RegisterController extends Controller
 {
-    /*
-    |--------------------------------------------------------------------------
-    | Register Controller
-    |--------------------------------------------------------------------------
-    |
-    | This controller handles the registration of new users as well as their
-    | validation and creation. By default this controller uses a trait to
-    | provide this functionality without requiring any additional code.
-    |
-    */
-
     use RegistersUsers;
 
     /**
@@ -29,7 +18,7 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = RouteServiceProvider::HOME;
+    protected $redirectTo = '/layanan';
 
     /**
      * Create a new controller instance.
@@ -49,14 +38,32 @@ class RegisterController extends Controller
      */
     protected function validator(array $data)
     {
+        User::ensureWargaColumns();
+
         $rules = [
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:5', 'confirmed'],
+            'name'       => ['required', 'string', 'max:255'],
+            'nik'        => ['required', 'digits:16'],
+            'rt'         => ['required', 'string', 'max:10'],
+            'rw'         => ['required', 'string', 'max:10'],
+            'kepunduhan' => ['required', 'string', 'max:100'],
+            'desa'       => ['required', 'string', 'max:100'],
+            'email'      => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password'   => ['required', 'string', 'min:5', 'confirmed'],
         ];
 
         $messages = [
-            'password.confirmed' => 'Konfirmasi password tidak cocok, coba lagi!',
+            'name.required'       => 'Nama lengkap wajib diisi!',
+            'nik.required'        => 'NIK wajib diisi!',
+            'nik.digits'          => 'NIK harus berjumlah 16 digit angka!',
+            'rt.required'         => 'Nomor RT wajib diisi!',
+            'rw.required'         => 'Nomor RW wajib diisi!',
+            'kepunduhan.required' => 'Kepunduhan / Dusun wajib dipilih!',
+            'desa.required'       => 'Nama Desa wajib diisi!',
+            'email.required'      => 'Alamat email wajib diisi!',
+            'email.unique'        => 'Email ini sudah terdaftar, silakan gunakan email lain atau login!',
+            'password.required'   => 'Password wajib diisi!',
+            'password.min'        => 'Password minimal 5 karakter!',
+            'password.confirmed'  => 'Konfirmasi password tidak cocok, silakan coba lagi!',
         ];
 
         return Validator::make($data, $rules, $messages);
@@ -70,10 +77,23 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
+        User::ensureWargaColumns();
+
         return User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
+            'name'       => $data['name'],
+            'nik'        => $data['nik'],
+            'rt'         => $data['rt'],
+            'rw'         => $data['rw'],
+            'kepunduhan' => $data['kepunduhan'],
+            'desa'       => $data['desa'],
+            'email'      => $data['email'],
+            'password'   => Hash::make($data['password']),
+            'role'       => 'warga',
         ]);
+    }
+
+    protected function registered(Request $request, $user)
+    {
+        return redirect('/layanan')->with('success', 'Akun warga berhasil dibuat! Sekarang Anda dapat mengajukan permohonan surat dan memantau statusnya.');
     }
 }

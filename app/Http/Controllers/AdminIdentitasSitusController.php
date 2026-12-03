@@ -19,48 +19,39 @@ class AdminIdentitasSitusController extends Controller
 
     public function update(Request $request, $id)
     {
-        $situs = Situs::find($id);
+        $situs = Situs::findOrFail($id);
         $validator = Validator::make($request->all(), [
+            'logo'          => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
             'nm_desa'       => 'required',
             'kecamatan'     => 'required',
             'kabupaten'     => 'required',
             'provinsi'      => 'required',
             'kode_pos'      => 'required',
         ], [
-            'nm_desa'       => 'Wajib menambahkan nama desa !',
-            'kecamatan'     => 'Wajib menambahkan kecamatan !',
-            'kabupaten'     => 'Wajib menambahkan kabupaten !',
-            'kode_pos'      => 'Wajib menambahkan kode pos !'
+            'logo.image'         => 'File logo harus berupa gambar !',
+            'logo.mimes'         => 'Format logo yang diizinkan: JPG, JPEG, PNG, atau WEBP !',
+            'logo.max'           => 'Ukuran logo maksimal 3 MB !',
+            'nm_desa.required'   => 'Wajib menambahkan nama desa !',
+            'kecamatan.required' => 'Wajib menambahkan kecamatan !',
+            'kabupaten.required' => 'Wajib menambahkan kabupaten !',
+            'provinsi.required'  => 'Wajib menambahkan provinsi !',
+            'kode_pos.required'  => 'Wajib menambahkan kode pos !',
         ]);
-
-        if($request->hasFile('logo')){
-            if($situs->logo && Storage::disk('public')->exists($situs->logo)){
-                Storage::disk('public')->delete($situs->logo);
-            }
-            $path       = 'img-logo';
-            $file       = $request->file('logo');
-            $extension  = $file->getClientOriginalExtension(); 
-            $fileName   = uniqid() . '.' . $extension; 
-            $logo       = $file->storeAs($path, $fileName, 'public');
-        } else {
-            $validator = Validator::make($request->all(), [
-                'nm_desa'       => 'required',
-                'kecamatan'     => 'required',
-                'kabupaten'     => 'required',
-                'provinsi'      => 'required',
-                'kode_pos'      => 'required',
-            ], [
-                'nm_desa'       => 'Wajib menambahkan nama desa !',
-                'kecamatan'     => 'Wajib menambahkan kecamatan !',
-                'kabupaten'     => 'Wajib menambahkan kabupaten !',
-                'provinsi'      => 'Wajib menambahkan provinsi !',
-                'kode_pos'      => 'Wajib menambahkan kode pos !'
-            ]);
-            $logo = $situs->logo;
-        }
 
         if ($validator->fails()) {
             return back()->withErrors($validator)->withInput();
+        }
+
+        $logo = $situs->logo;
+        if ($request->hasFile('logo')) {
+            if ($situs->logo && Storage::disk('public')->exists($situs->logo)) {
+                Storage::disk('public')->delete($situs->logo);
+            }
+            $path      = 'img-logo';
+            $file      = $request->file('logo');
+            $extension = $file->getClientOriginalExtension();
+            $fileName  = uniqid() . '.' . $extension;
+            $logo      = $file->storeAs($path, $fileName, 'public');
         }
 
         $situs->update([

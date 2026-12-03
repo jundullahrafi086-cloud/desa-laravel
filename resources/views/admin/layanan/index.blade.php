@@ -12,6 +12,12 @@
                         <div class="col-6 text-right">
                             <a href="/admin/layanan/create" type="button" class="btn btn-warning float-end">Tambah
                                 Layanan</a>
+                            <a href="/admin/pengaturan-surat" type="button" class="btn btn-light float-end me-2">
+                                <i class="ti ti-file-settings me-1"></i>Atur Kop & Format Surat
+                            </a>
+                            <a href="/admin/permohonan-surat" type="button" class="btn btn-success float-end me-2">
+                                <i class="ti ti-inbox me-1"></i>Permohonan Surat Warga
+                            </a>
                         </div>
                     </div>
                 </div>

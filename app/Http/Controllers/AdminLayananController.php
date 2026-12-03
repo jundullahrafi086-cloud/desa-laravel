@@ -37,7 +37,7 @@ class AdminLayananController extends Controller
             'persyaratan'   => 'required'
         ], [
             'layanan.required'  => 'Form wajib di isi !',
-            'persyaratan.required' => 'Form wajib di,'
+            'persyaratan.required' => 'Persyaratan wajib diisi !'
         ]);
 
         if ($validator->fails()) {
@@ -75,7 +75,7 @@ class AdminLayananController extends Controller
             'persyaratan'   => 'required'
         ], [
             'layanan.required'  => 'Form wajib di isi !',
-            'persyaratan.required' => 'Form wajib di,'
+            'persyaratan.required' => 'Persyaratan wajib diisi !'
         ]);
 
         if ($validator->fails()) {

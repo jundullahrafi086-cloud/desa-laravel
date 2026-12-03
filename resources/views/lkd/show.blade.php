@@ -316,7 +316,7 @@
 <div class="cover-container" data-aos="fade-up">
   @if($lkd->cover_path)
     <div class="cover-wrapper">
-      <img src="{{ $lkd->cover_path ? asset('storage/' . $lkd->cover_path) : 'https://via.placeholder.com/800x400?text=Cover+' . urlencode($lkd->judul) }}" 
+      <img src="{{ $lkd->cover_path ? asset('storage/' . $lkd->cover_path) : asset('images/placeholder-desa.svg') }}" 
            alt="{{ $lkd->judul }}"
            class="cover-image">
     </div>
@@ -373,7 +373,7 @@
             <div class="member-card">
               <!-- Member Photo -->
               @if($m->foto_path)
-                <img src="{{ $m->foto_path ? asset('storage/' . $m->foto_path) : 'https://via.placeholder.com/120x120?text=Foto' }}" 
+                <img src="{{ $m->foto_path ? asset('storage/' . $m->foto_path) : asset('images/placeholder-desa.svg') }}" 
                      class="member-photo" 
                      alt="{{ $m->nama }}">
               @else
