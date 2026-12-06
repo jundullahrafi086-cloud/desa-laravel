@@ -224,24 +224,6 @@
                         </li>
 
                         <li class="sidebar-item">
-                            <a class="sidebar-link" href="/admin/permohonan-surat" aria-expanded="false">
-                                <span>
-                                    <i class="ti ti-point"></i>
-                                </span>
-                                <span class="hide-menu">Permohonan Surat</span>
-                            </a>
-                        </li>
-
-                        <li class="sidebar-item">
-                            <a class="sidebar-link" href="/admin/pengaturan-surat" aria-expanded="false">
-                                <span>
-                                    <i class="ti ti-point"></i>
-                                </span>
-                                <span class="hide-menu">Format & Kop Surat</span>
-                            </a>
-                        </li>
-
-                        <li class="sidebar-item">
                             <a class="sidebar-link" href="/admin/gallery" aria-expanded="false">
                                 <span>
                                     <i class="ti ti-point"></i>
@@ -265,6 +247,33 @@
                                     <i class="ti ti-point"></i>
                                 </span>
                                 <span class="hide-menu">ApbDES</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+                <li class="sidebar-item">
+                    <a class="sidebar-link has-arrow" href="#" aria-expanded="false">
+                        <span class="d-flex">
+                            <i class="ti ti-file-text"></i>
+                        </span>
+                        <span class="hide-menu">Layanan Surat</span>
+                    </a>
+                    <ul aria-expanded="false" class="collapse first-level">
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="/admin/permohonan-surat" aria-expanded="false">
+                                <div class="round-16 d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-point"></i>
+                                </div>
+                                <span class="hide-menu">Permohonan Surat</span>
+                            </a>
+                        </li>
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" href="/admin/pengaturan-surat" aria-expanded="false">
+                                <div class="round-16 d-flex align-items-center justify-content-center">
+                                    <i class="ti ti-point"></i>
+                                </div>
+                                <span class="hide-menu">Format & Kop Surat</span>
                             </a>
                         </li>
                     </ul>

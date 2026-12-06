@@ -33,6 +33,12 @@ class User extends Authenticatable
         'kepunduhan',
         'desa',
         'no_hp',
+        'tempat_lahir',
+        'tanggal_lahir',
+        'jenis_kelamin',
+        'agama',
+        'status_perkawinan',
+        'pekerjaan',
     ];
 
     /**
@@ -129,6 +135,29 @@ class User extends Authenticatable
                 ->where('id', 1)
                 ->orWhere('email', 'admin@kertamuktidesa.id')
                 ->update(['role' => 'admin']);
+        }
+
+        if (!Schema::hasColumn('users', 'tempat_lahir')) {
+            Schema::table('users', function (Blueprint $table) {
+                if (!Schema::hasColumn('users', 'tempat_lahir')) {
+                    $table->string('tempat_lahir', 100)->nullable()->after('no_hp');
+                }
+                if (!Schema::hasColumn('users', 'tanggal_lahir')) {
+                    $table->date('tanggal_lahir')->nullable()->after('tempat_lahir');
+                }
+                if (!Schema::hasColumn('users', 'jenis_kelamin')) {
+                    $table->string('jenis_kelamin', 30)->nullable()->after('tanggal_lahir');
+                }
+                if (!Schema::hasColumn('users', 'agama')) {
+                    $table->string('agama', 40)->nullable()->after('jenis_kelamin');
+                }
+                if (!Schema::hasColumn('users', 'status_perkawinan')) {
+                    $table->string('status_perkawinan', 40)->nullable()->after('agama');
+                }
+                if (!Schema::hasColumn('users', 'pekerjaan')) {
+                    $table->string('pekerjaan', 100)->nullable()->after('status_perkawinan');
+                }
+            });
         }
 
         // Hanya buat akun admin bawaan jika belum ada satu pun akun admin di database

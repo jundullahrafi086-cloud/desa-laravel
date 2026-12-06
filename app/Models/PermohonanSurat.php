@@ -16,7 +16,8 @@ class PermohonanSurat extends Model
     protected static bool $tableVerified = false;
 
     protected $casts = [
-        'notif_read' => 'boolean',
+        'notif_read'    => 'boolean',
+        'data_tambahan' => 'array',
     ];
 
     public function user()
@@ -30,7 +31,7 @@ class PermohonanSurat extends Model
     }
 
     /**
-     * Pastikan tabel permohonan_surats tersedia di database.
+     * Pastikan tabel permohonan_surats beserta kolom data_tambahan tersedia di database.
      */
     public static function ensureTableExists(): void
     {
@@ -52,12 +53,17 @@ class PermohonanSurat extends Model
                 $table->string('kepunduhan', 100);
                 $table->string('desa', 100)->default('Desa Kertamukti');
                 $table->text('keperluan');
+                $table->json('data_tambahan')->nullable();
                 $table->string('lampiran')->nullable();
                 $table->string('nomor_surat')->nullable();
                 $table->string('status', 30)->default('menunggu');
                 $table->text('catatan_admin')->nullable();
                 $table->boolean('notif_read')->default(true);
                 $table->timestamps();
+            });
+        } elseif (!Schema::hasColumn('permohonan_surats', 'data_tambahan')) {
+            Schema::table('permohonan_surats', function (Blueprint $table) {
+                $table->json('data_tambahan')->nullable()->after('keperluan');
             });
         }
     }

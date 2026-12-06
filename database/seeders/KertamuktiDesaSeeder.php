@@ -1419,9 +1419,10 @@ HTML;
             });
         }
 
-        // 23. users role & identitas warga + surat_settings + permohonan_surats
+        // 23. users role & identitas warga + surat_settings + surat_templates + permohonan_surats
         \App\Models\User::ensureWargaColumns();
         \App\Models\SuratSetting::getCurrent();
+        \App\Models\SuratTemplate::ensureDefaultsExist();
         \App\Models\PermohonanSurat::ensureTableExists();
     }
 

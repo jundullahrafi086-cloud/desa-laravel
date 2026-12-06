@@ -18,5 +18,6 @@ yarn-error.log
 /.idea
 /.vscode
 *.sql
+*.doc
 *.docx
 PROGRES_LAYANAN_UMUM.md

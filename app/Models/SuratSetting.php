@@ -55,32 +55,44 @@ class SuratSetting extends Model
                 $table->string('kecamatan')->default('KECAMATAN CIAWI');
                 $table->string('nama_desa')->default('DESA KERTAMUKTI');
                 $table->text('alamat_kop')->nullable();
+                $table->string('kontak_kop')->nullable();
                 $table->text('paragraf_pembuka')->nullable();
                 $table->text('paragraf_penutup')->nullable();
                 $table->string('tempat_surat')->default('Kertamukti');
                 $table->string('jabatan_penandatangan')->default('Kepala Desa Kertamukti');
                 $table->string('nama_penandatangan')->default('SUGANDA');
+                $table->string('nipd_penandatangan', 100)->nullable();
                 $table->string('ttd_stempel')->nullable();
                 $table->timestamps();
+            });
+        } else {
+            Schema::table('surat_settings', function (Blueprint $table) {
+                if (!Schema::hasColumn('surat_settings', 'kontak_kop')) {
+                    $table->string('kontak_kop')->nullable()->after('alamat_kop');
+                }
+                if (!Schema::hasColumn('surat_settings', 'nipd_penandatangan')) {
+                    $table->string('nipd_penandatangan', 100)->nullable()->after('nama_penandatangan');
+                }
             });
         }
 
         $setting = self::first();
         if (!$setting) {
             $situs  = Situs::first();
-            $kontak = Kontak::first();
 
             $setting = self::create([
                 'logo_kop'              => null,
                 'pemerintah_kabupaten'  => 'PEMERINTAH DAERAH ' . strtoupper($situs?->kabupaten ?? 'KABUPATEN TASIKMALAYA'),
                 'kecamatan'             => strtoupper($situs?->kecamatan ?? 'KECAMATAN CIAWI'),
                 'nama_desa'             => strtoupper($situs?->nm_desa ?? 'DESA KERTAMUKTI'),
-                'alamat_kop'            => $kontak?->lokasi ?? 'Jl. Desa Kertamukti, Dusun Kertamukti, Desa Kertamukti, Kec. Ciawi, Kabupaten Tasikmalaya, Jawa Barat 46156',
+                'alamat_kop'            => 'Jl. Kertamukti No. 110 Desa Kertamukti Kode POS 46156',
+                'kontak_kop'            => 'E-Mail : ds_kertamukti@yahoo.co.id   Website : kertamuktidesa.id',
                 'paragraf_pembuka'      => 'Yang bertanda tangan di bawah ini Kepala Desa Kertamukti, Kecamatan Ciawi, Kabupaten Tasikmalaya, menerangkan dengan sebenarnya bahwa:',
                 'paragraf_penutup'      => 'Demikian surat keterangan ini dibuat dengan sebenarnya untuk dapat dipergunakan sebagaimana mestinya.',
                 'tempat_surat'          => 'Kertamukti',
                 'jabatan_penandatangan' => 'Kepala Desa Kertamukti',
                 'nama_penandatangan'    => 'SUGANDA',
+                'nipd_penandatangan'    => '19810813 32062009 0003',
                 'ttd_stempel'           => null,
             ]);
         }

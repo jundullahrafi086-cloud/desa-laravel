@@ -48,7 +48,7 @@ class AdminKontakController extends Controller
         return redirect()->back()->with('success', 'Berhasil memperbarui data kontak desa');
     }
 
-    public function showBukti($id)
+    public function showBukti(Request $request, $id, $filename = null)
     {
         $pengaduan = Pengaduan::findOrFail($id);
 
@@ -56,20 +56,48 @@ class AdminKontakController extends Controller
             abort(404);
         }
 
+        $cleanPath = ltrim(str_replace('\\', '/', $pengaduan->bukti_pengaduan), '/');
+
         $filePath = null;
-        if (Storage::disk('local')->exists($pengaduan->bukti_pengaduan)) {
-            $filePath = Storage::disk('local')->path($pengaduan->bukti_pengaduan);
-        } elseif (Storage::disk('public')->exists($pengaduan->bukti_pengaduan)) {
-            $filePath = Storage::disk('public')->path($pengaduan->bukti_pengaduan);
+        if (Storage::disk('local')->exists($cleanPath)) {
+            $filePath = Storage::disk('local')->path($cleanPath);
+        } elseif (Storage::disk('public')->exists($cleanPath)) {
+            $filePath = Storage::disk('public')->path($cleanPath);
         }
 
         if (!$filePath || !is_file($filePath)) {
             abort(404);
         }
 
-        return response()->file($filePath, [
-            'Cache-Control' => 'private, no-store, max-age=0',
-        ]);
+        $ext = strtolower(pathinfo($filePath, PATHINFO_EXTENSION));
+        $mimeMap = [
+            'pdf'  => 'application/pdf',
+            'jpg'  => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'png'  => 'image/png',
+            'webp' => 'image/webp',
+        ];
+        $mimeType     = $mimeMap[$ext] ?? (@mime_content_type($filePath) ?: 'application/octet-stream');
+        $downloadName = 'Bukti_Pengaduan_' . $pengaduan->id . ($ext ? '.' . $ext : '');
+
+        if ($request->boolean('download')) {
+            $response = response()->download($filePath, $downloadName, [
+                'Content-Type'           => $mimeType,
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
+        } else {
+            $response = response()->file($filePath, [
+                'Content-Type'           => $mimeType,
+                'Content-Disposition'    => 'inline; filename="' . $downloadName . '"',
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
+        }
+
+        $response->setPrivate();
+        $response->setMaxAge(60);
+        $response->headers->addCacheControlDirective('must-revalidate', true);
+
+        return $response;
     }
 
     public function destroyPengaduan($id)

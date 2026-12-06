@@ -104,7 +104,7 @@ Route::post('/pengaduan', [KontakController::class, 'store'])->name('pengaduan.s
 Route::get('/layanan', [LayananController::class, 'index'])->name('layanan.publik.index');
 Route::post('/layanan/ajukan', [LayananController::class, 'store'])->middleware('auth')->name('layanan.ajukan');
 Route::post('/layanan/notifikasi/baca', [LayananController::class, 'markNotificationsRead'])->middleware('auth')->name('layanan.notif.read');
-Route::get('/layanan/permohonan/{id}/lampiran', [LayananController::class, 'showLampiran'])->middleware('auth')->name('layanan.permohonan.lampiran');
+Route::get('/layanan/permohonan/{id}/lampiran/{filename?}', [LayananController::class, 'showLampiran'])->middleware('auth')->name('layanan.permohonan.lampiran');
 Route::get('/layanan/surat/{id}/download', [LayananController::class, 'downloadSurat'])->middleware('auth')->name('layanan.surat.download');
 
 // Profil Akun Warga
@@ -323,7 +323,7 @@ Route::delete('lkd/{lkd}/members/{member}', [LkdMemberController::class, 'destro
     /* Kontak & Pengaduan */
     Route::get('kontak', [AdminKontakController::class, 'index'])->name('admin.kontak.index');
     Route::put('kontak/{id}', [AdminKontakController::class, 'update'])->name('admin.kontak.update');
-    Route::get('kontak/pengaduan/{id}/bukti', [AdminKontakController::class, 'showBukti'])->name('admin.pengaduan.bukti');
+    Route::get('kontak/pengaduan/{id}/bukti/{filename?}', [AdminKontakController::class, 'showBukti'])->name('admin.pengaduan.bukti');
     Route::delete('kontak/pengaduan/{id}', [AdminKontakController::class, 'destroyPengaduan'])->name('admin.pengaduan.destroy');
 
     /* Video Profile */
@@ -343,6 +343,7 @@ Route::delete('lkd/{lkd}/members/{member}', [LkdMemberController::class, 'destro
     Route::resource('layanan', AdminLayananController::class);
     Route::get('pengaturan-surat', [AdminSuratSettingController::class, 'index'])->name('admin.pengaturan-surat.index');
     Route::put('pengaturan-surat', [AdminSuratSettingController::class, 'update'])->name('admin.pengaturan-surat.update');
+    Route::put('pengaturan-surat/template/{id}', [AdminSuratSettingController::class, 'updateTemplate'])->name('admin.pengaturan-surat.template.update');
     Route::get('permohonan-surat', [AdminPermohonanSuratController::class, 'index'])->name('admin.permohonan-surat.index');
     Route::put('permohonan-surat/{id}/approve', [AdminPermohonanSuratController::class, 'approve'])->name('admin.permohonan-surat.approve');
     Route::put('permohonan-surat/{id}/reject', [AdminPermohonanSuratController::class, 'reject'])->name('admin.permohonan-surat.reject');
@@ -363,8 +364,6 @@ Route::delete('lkd/{lkd}/members/{member}', [LkdMemberController::class, 'destro
     Route::get('pengumuman/slug', [AdminAnnouncementController::class, 'slug'])
     ->name('admin.pengumuman.slug');
 
-    // Route::resource('proker-kkn', AdminProkerKknController::class)->names('admin.proker-kkn');
-// Route::get('proker-kkn/slug', [AdminProkerKknController::class, 'slug'])->name('admin.proker-kkn.slug');
 
 // resource CRUD
      Route::resource('pengumuman', AdminAnnouncementController::class)
